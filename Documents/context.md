@@ -103,7 +103,7 @@ Mesurée sur les données le 10/12/2026 :
 - [x] README, `.gitignore`, documents de cadrage (ce fichier, ADR, roadmap).
 - [x] Script de préparation des données et Parquet.
 - [x] Agrégations pondérées (`AgregateurPondere`), tests, CI.
-- [ ] Application Streamlit.
+- [x] Application Streamlit : 4 pages (accueil, carte, croiseur, méthodologie), filtres globaux, cache, 48 tests.
 - [ ] Dockerfile, image sur Docker Hub, déploiement VPS.
 - [ ] Portfolio et valorisation.
 

@@ -73,3 +73,18 @@ def test_donnees_vides(donnees):
 def test_variable_inconnue(donnees):
     with pytest.raises(VariableInconnueError, match="revenu"):
         AgregateurPondere(donnees).repartition("revenu")
+
+
+def test_part_ponderee(donnees):
+    resultat = AgregateurPondere(donnees).part("solitude", ("Toujours",))
+    # Toujours pèse 2 sur 4 (le répondant sans réponse est exclu).
+    assert resultat["pourcentage"].iloc[0] == 50.0
+    assert resultat["effectif"].iloc[0] == 3
+
+
+def test_part_par_facteur(donnees):
+    resultat = AgregateurPondere(donnees).part(
+        "solitude", ("Toujours",), facteur="sexe"
+    )
+    parts = dict(zip(resultat["sexe"], resultat["pourcentage"], strict=True))
+    assert parts == {"Femme": 100.0, "Homme": 0.0}

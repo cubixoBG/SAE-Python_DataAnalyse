@@ -19,17 +19,17 @@ Objectif : un Parquet propre, compris et documenté.
 
 **Fait quand** : le Parquet existe, les tests passent en CI, les États couverts sont notés dans `context.md`.
 
-## Étape 2 : Application (atelier, période 2 : 04-06/01/2027)
+## Étape 2 : Application (prévue du 04 au 06/01/2027, faite le 10/12/2026)
 
 Objectif : une appli Streamlit complète, au niveau 3.
 
-- [ ] Chargement du Parquet avec `st.cache_data`, gestion des erreurs (fichier absent, filtre vide).
-- [ ] Filtres globaux dans la barre latérale (`st.session_state`).
-- [ ] Page d'accueil : présentation, chiffres clés.
-- [ ] Page carte des États (Plotly, `MENTHLTH` par défaut, variables du module sur les États couverts).
-- [ ] Page croiseur de 2 variables (indicateur × facteur, graphique adapté).
-- [ ] Page méthodologie + export CSV.
-- [ ] Accessibilité : palette, contrastes, tableaux équivalents ([ADR 0007](ADR/0007-qualite-code.md)).
+- [x] Chargement du Parquet avec `st.cache_data`, gestion des erreurs (fichier absent, filtre vide).
+- [x] Filtres globaux dans la barre latérale (`st.session_state`).
+- [x] Page d'accueil : présentation, chiffres clés.
+- [x] Page carte des États (Plotly, `MENTHLTH` par défaut, variables du module sur les États couverts).
+- [x] Page croiseur de 2 variables (indicateur × facteur, graphique adapté).
+- [x] Page méthodologie + export CSV.
+- [x] Accessibilité : palette, contrastes, tableaux équivalents ([ADR 0007](ADR/0007-qualite-code.md)).
 
 **Fait quand** : toutes les pages fonctionnent en local, les tests passent.
 

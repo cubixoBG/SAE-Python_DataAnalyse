@@ -219,3 +219,6 @@ VARIABLES: tuple[Variable, ...] = (
 
 COLONNES_MODULE = ("solitude", "soutien_emotionnel", "satisfaction_vie")
 """Colonnes issues du module optionnel Social Determinants."""
+
+LIBELLES = {v.nom: v.libelle for v in VARIABLES}
+"""Nom de colonne -> libellé français."""

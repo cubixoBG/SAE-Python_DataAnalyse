@@ -104,29 +104,66 @@ class AgregateurPondere:
         groupes = [facteur] if facteur else []
         self._verifier([*groupes, variable])
         donnees = self.donnees.dropna(subset=[*groupes, variable])
-        donnees = donnees.assign(
-            produit=donnees[variable] * donnees[self.poids]
+        resultat = self._sommer(
+            donnees, groupes, donnees[variable] * donnees[self.poids]
         )
+        resultat["moyenne"] = resultat["somme"] / resultat["somme_poids"]
+        resultat["fiable"] = resultat["effectif"] >= self.effectif_min
+        return resultat.drop(columns=["somme", "somme_poids"])
 
+    def part(
+        self,
+        colonne: str,
+        modalites: tuple[str, ...],
+        facteur: str | None = None,
+    ) -> pd.DataFrame:
+        """Part pondérée (en %) des répondants dont la réponse est dans ``modalites``.
+
+        Exemple : la part des adultes qui se sentent seuls « Toujours » ou
+        « Habituellement », par État.
+
+        Args:
+            colonne: Variable catégorielle étudiée.
+            modalites: Modalités comptées au numérateur.
+            facteur: Variable de croisement, optionnelle.
+
+        Returns:
+            Une ligne par modalité du facteur (ou une seule ligne), avec les
+            colonnes ``pourcentage``, ``effectif`` et ``fiable``.
+
+        Raises:
+            VariableInconnueError: Colonne absente des données.
+        """
+        groupes = [facteur] if facteur else []
+        self._verifier([*groupes, colonne])
+        donnees = self.donnees.dropna(subset=[*groupes, colonne])
+        poids_cible = donnees[self.poids].where(
+            donnees[colonne].isin(modalites), 0.0
+        )
+        resultat = self._sommer(donnees, groupes, poids_cible)
+        resultat["pourcentage"] = 100 * resultat["somme"] / resultat["somme_poids"]
+        resultat["fiable"] = resultat["effectif"] >= self.effectif_min
+        return resultat.drop(columns=["somme", "somme_poids"])
+
+    def _sommer(
+        self, donnees: pd.DataFrame, groupes: list[str], numerateur: pd.Series
+    ) -> pd.DataFrame:
+        """Somme ``numerateur``, les poids et les effectifs, par groupe ou au total."""
+        donnees = donnees.assign(numerateur=numerateur)
         if groupes:
-            resultat = (
+            return (
                 donnees.groupby(groupes, observed=True)
                 .agg(
-                    somme=("produit", "sum"),
+                    somme=("numerateur", "sum"),
                     somme_poids=(self.poids, "sum"),
                     effectif=(self.poids, "size"),
                 )
                 .reset_index()
             )
-        else:
-            resultat = pd.DataFrame(
-                {
-                    "somme": [donnees["produit"].sum()],
-                    "somme_poids": [donnees[self.poids].sum()],
-                    "effectif": [len(donnees)],
-                }
-            )
-
-        resultat["moyenne"] = resultat["somme"] / resultat["somme_poids"]
-        resultat["fiable"] = resultat["effectif"] >= self.effectif_min
-        return resultat.drop(columns=["somme", "somme_poids"])
+        return pd.DataFrame(
+            {
+                "somme": [donnees["numerateur"].sum()],
+                "somme_poids": [donnees[self.poids].sum()],
+                "effectif": [len(donnees)],
+            }
+        )

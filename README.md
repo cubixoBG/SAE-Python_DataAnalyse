@@ -108,7 +108,13 @@ SAE-Python_DataAnalyse/
 ├── brfss/                          # Code métier
 │   ├── variables.py                # Variables retenues, codes et libellés
 │   ├── preparation.py              # Conversion XPT → Parquet
-│   └── agregation.py               # Pourcentages et moyennes pondérés
+│   ├── agregation.py               # Pourcentages et moyennes pondérés
+│   ├── indicateurs.py              # Indicateurs, facteurs et couleurs
+│   ├── filtres.py                  # Filtres globaux
+│   └── graphiques.py               # Figures Plotly
+├── interface/                      # Couche Streamlit (cache, filtres, composants)
+├── vues/                           # Pages : accueil, carte, croiseur, méthodologie
+├── app.py                          # Point d'entrée Streamlit
 ├── scripts/prepare_data.py         # Lance la conversion
 ├── tests/                          # Tests pytest
 ├── data/                           # Parquet généré
@@ -142,7 +148,15 @@ pytest
 ruff check .
 ```
 
-*À venir : lancement de l'application et image Docker.*
+### Lancer l'application
+
+```bash
+streamlit run app.py
+```
+
+Puis ouvrir http://localhost:8501.
+
+*À venir : image Docker.*
 
 ---
 
