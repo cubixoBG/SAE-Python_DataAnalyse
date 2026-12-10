@@ -5,7 +5,7 @@
 
 Application web Python d'analyse et de visualisation de données, construite sur le jeu de données ouvert **BRFSS 2024** (Behavioral Risk Factor Surveillance System) du CDC. C'est une enquête téléphonique annuelle menée auprès des adultes résidant aux États-Unis. Elle porte sur les habitudes de vie, les comportements à risque, les maladies chroniques et l'accès aux soins.
 
-L'application permet de croiser des variables de santé avec des variables sociodémographiques, et d'explorer les résultats avec des visualisations interactives.
+L'application, construite avec **Streamlit** et **Plotly**, explore la **santé mentale et le lien social** des adultes américains : solitude, soutien émotionnel, satisfaction de vie et jours de mal-être, selon l'âge, le sexe, le revenu, l'éducation, l'emploi, le milieu de vie et l'accès aux soins. Elle propose une carte des États, des filtres globaux, un croiseur de variables et une page méthodologie. Tous les résultats sont pondérés pour représenter la population.
 
 > 🚧 Projet en cours de développement.
 
@@ -82,7 +82,7 @@ Le syllabus définit trois niveaux d'exigence. Le projet vise le niveau 3.
 - Gestion d'erreurs
 - Programmation orientée objet
 
-**Framework (Streamlit ou Django)**
+**Framework : Streamlit**
 - Sélection de plus de 2 variables
 - Traitement et visualisation des données associées
 - Respect des bonnes pratiques du framework
@@ -101,6 +101,8 @@ Le syllabus définit trois niveaux d'exigence. Le projet vise le niveau 3.
 SAE-Python_DataAnalyse/
 ├── Documents/
 │   ├── context.md                  # Vision, périmètre et état du projet
+│   ├── roadmap.md                  # Plan par étapes jusqu'aux rendus
+│   ├── ADR/                        # Décisions d'architecture
 │   ├── syllabus_SAE_501DW_1_2026.pdf
 │   └── dataset_brfss2024/          # Données brutes (non versionnées)
 ├── .gitignore
