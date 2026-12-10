@@ -163,7 +163,7 @@ Puis ouvrir http://localhost:8501.
 ## Design
 
 - Interface en thème sombre « dashboard » (bleu nuit, accent violet) et en thème clair, au choix dans le menu des réglages ou selon le système.
-- Typographies : [Inter](https://github.com/rsms/inter) pour le texte, [Space Grotesk](https://github.com/floriankarsten/space-grotesk) pour les titres, toutes deux sous licence SIL Open Font License 1.1 (fichiers et licences dans `static/fonts/`).
+- Typographies : [Inter](https://github.com/rsms/inter) pour le texte, [Space Grotesk](https://github.com/floriankarsten/space-grotesk) pour les titres, toutes deux sous licence SIL Open Font License 1.1, chargées depuis Google Fonts.
 - Palette des données : bleu (situation favorable), gris neutre, rouge (situation défavorable), lisible par les daltoniens.
 
 ---

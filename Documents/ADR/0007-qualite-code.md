@@ -26,7 +26,7 @@ Niveau 3 du syllabus : programmation orientée objet, gestion d'erreurs, docstri
 - Deux thèmes, clair et sombre, qui suivent le réglage du système ; les couleurs des données sont lisibles sur les deux fonds, et les couleurs de structure (rampe de la carte, liserés) changent avec le thème.
 - Texte de grande taille en dégradé : chaque couleur dépasse 3:1 sur les deux fonds.
 - Animations désactivées si le système demande de réduire les mouvements (`prefers-reduced-motion`).
-- Polices (Inter, Space Grotesk) hébergées avec l'application : pas d'appel à un service externe.
+- Polices (Inter, Space Grotesk) chargées depuis Google Fonts, avec repli sur les polices système.
 
 ## Conséquences
 
