@@ -1,0 +1,26 @@
+[project]
+name = "sae-brfss-sante-mentale"
+version = "0.1.0"
+description = "SAÉ 501DW-1 : analyse et visualisation de la santé mentale (BRFSS 2024)"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "pyarrow>=15",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

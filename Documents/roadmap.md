@@ -11,11 +11,11 @@
 
 Objectif : un Parquet propre, compris et documenté.
 
-- [ ] Structure du projet : paquet Python, `pyproject.toml` (dépendances, ruff, pytest), `requirements.txt`.
-- [ ] Script de préparation : lecture du XPT, sélection des colonnes, codes de non-réponse → valeurs manquantes, libellés en français ([ADR 0002](ADR/0002-preparation-donnees-parquet.md)).
-- [ ] Mesurer quels États ont posé le module Social Determinants, et dans quelle version du questionnaire (`QSTVER`) ; trancher la question des poids du module ([ADR 0003](ADR/0003-ponderation.md)).
-- [ ] Fonctions d'agrégation pondérée + tests pytest.
-- [ ] CI GitHub Actions : ruff + pytest.
+- [x] Structure du projet : paquet `brfss/`, `pyproject.toml` (dépendances, ruff, pytest), `uv.lock`.
+- [x] Script de préparation : lecture du XPT, sélection des colonnes, codes de non-réponse → valeurs manquantes, libellés en français ([ADR 0002](ADR/0002-preparation-donnees-parquet.md)).
+- [x] Mesurer quels États ont posé le module Social Determinants, et dans quelle version du questionnaire (`QSTVER`) ; trancher la question des poids du module ([ADR 0003](ADR/0003-ponderation.md)).
+- [x] Agrégations pondérées (`AgregateurPondere`) + tests pytest.
+- [x] CI GitHub Actions : ruff + pytest.
 
 **Fait quand** : le Parquet existe, les tests passent en CI, les États couverts sont notés dans `context.md`.
 
@@ -61,6 +61,6 @@ Objectif : une appli Streamlit complète, au niveau 3.
 | Risque | Parade |
 |---|---|
 | Peu d'États ont posé le module Social Determinants | `MENTHLTH` couvre tous les États ; limites expliquées dans la page méthodologie |
-| Poids spécifiques au module non disponibles | Restreindre aux États qui ont posé le module à tous leurs répondants |
-| Pas de Python sur le PC de l'IUT | Développement sur le PC personnel, tests en CI |
+| Poids spécifiques au module non disponibles | Résolu : 6 États gardés avec `_LLCPWT`, limite expliquée (ADR 0003) |
+| Pas de Python sur le PC de l'IUT | Résolu : Python installé avec uv dans le profil utilisateur ; tests aussi en CI |
 | Mémoire limitée sur le VPS | Parquet réduit, cache Streamlit |
