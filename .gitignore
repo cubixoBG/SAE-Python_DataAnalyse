@@ -1,5 +1,6 @@
-# Dataset BRFSS 2024 (données, codebook et doc, ~1 Go)
-Documents/dataset_brfss2024/
+# Données brutes BRFSS (~1 Go, dépasse la limite GitHub de 100 Mo)
+*.XPT
+*.xpt
 
 
 
