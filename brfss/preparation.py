@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from brfss.variables import COLONNES_MODULE, VARIABLES, Variable
+from brfss.variables import VARIABLES, Variable
 
 logger = logging.getLogger(__name__)
 
@@ -27,11 +27,6 @@ class ColonnesManquantesError(ErreurPreparation):
 
 class DonneesInvalidesError(ErreurPreparation):
     """Le résultat du nettoyage ne passe pas les contrôles."""
-
-
-def _lister_versions(versions: pd.Series) -> str:
-    """Liste triée des versions de questionnaire, ex. ``"10, 20, 21"``."""
-    return ", ".join(str(int(v)) for v in sorted(versions.dropna().unique()))
 
 
 class PreparateurBRFSS:
@@ -173,44 +168,8 @@ class PreparateurBRFSS:
                 "Certains répondants n'ont pas d'État reconnu."
             )
 
-    @staticmethod
-    def rapport_couverture(donnees: pd.DataFrame) -> pd.DataFrame:
-        """Mesure, par État, combien de répondants ont répondu au module.
-
-        Sert à savoir quels États ont posé le module Social Determinants, et
-        dans quelles versions du questionnaire (voir l'ADR 0003).
-
-        Returns:
-            Une ligne par État : répondants, répondants au module, part du
-            module, versions du questionnaire où le module a été posé.
-        """
-        a_repondu = donnees[list(COLONNES_MODULE)].notna().any(axis=1)
-        par_etat = donnees.groupby("etat", observed=True)
-        rapport = pd.DataFrame(
-            {
-                "repondants": par_etat.size(),
-                "repondants_module": a_repondu.groupby(
-                    donnees["etat"], observed=True
-                ).sum(),
-            }
-        )
-        rapport["part_module"] = (
-            rapport["repondants_module"] / rapport["repondants"]
-        ).round(3)
-        rapport["versions_module"] = (
-            donnees[a_repondu]
-            .groupby("etat", observed=True)["version_questionnaire"]
-            .agg(_lister_versions)
-        )
-        return rapport.fillna({"versions_module": ""}).sort_values(
-            "part_module", ascending=False
-        )
-
     def executer(self, entree: Path, sortie: Path) -> pd.DataFrame:
         """Enchaîne lecture, nettoyage, validation et écriture du Parquet.
-
-        Le rapport de couverture du module est écrit à côté du Parquet
-        (``rapport_couverture_module.csv``).
 
         Args:
             entree: Chemin du fichier XPT.
@@ -229,13 +188,5 @@ class PreparateurBRFSS:
         logger.info(
             "%d lignes écrites dans %s (%.1f Mo)",
             len(donnees), sortie, sortie.stat().st_size / 1e6,
-        )
-
-        rapport = self.rapport_couverture(donnees)
-        chemin_rapport = sortie.parent / "rapport_couverture_module.csv"
-        rapport.to_csv(chemin_rapport)
-        logger.info(
-            "Module Social Determinants posé dans %d États sur %d (rapport : %s)",
-            (rapport["repondants_module"] > 0).sum(), len(rapport), chemin_rapport,
         )
         return donnees

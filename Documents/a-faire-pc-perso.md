@@ -61,7 +61,7 @@ pytest
 ruff check .
 ```
 
-- [ ] `pytest` affiche « 10 passed ».
+- [ ] `pytest` affiche « 9 passed ».
 - [ ] `ruff check .` affiche « All checks passed! ».
 
 ## 6. Lancer la conversion
@@ -73,15 +73,12 @@ python scripts/prepare_data.py
 Ça prend quelques minutes (lecture de 1,1 Go). Le script affiche sa progression.
 
 - [ ] Le fichier `data/brfss2024_sante_mentale.parquet` existe. Noter sa taille : ______ Mo.
-- [ ] Le fichier `data/rapport_couverture_module.csv` existe.
-- [ ] Noter la dernière ligne affichée (« Module Social Determinants posé dans X États sur Y ») : ______
 
 ## 7. Renvoyer les résultats à Claude
 
 Copier-coller dans la conversation :
 
 - [ ] tout ce qu'ont affiché `pytest`, `ruff check .` et `python scripts/prepare_data.py`, **surtout les lignes WARNING et ERROR** ;
-- [ ] le contenu de `data/rapport_couverture_module.csv` ;
 - [ ] la taille du Parquet.
 
 Avec ça, Claude corrige le code si besoin, tranche la question des poids du module ([ADR 0003](ADR/0003-ponderation.md)) et décide si le Parquet va dans Git (seuil : 50 Mo).

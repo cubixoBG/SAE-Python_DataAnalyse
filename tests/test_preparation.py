@@ -83,16 +83,3 @@ def test_poids_negatif_refuse(preparateur):
     donnees = preparateur.nettoyer(jeu_brut(_LLCPWT=[1.0, -2.0, 3.0]))
     with pytest.raises(DonneesInvalidesError):
         preparateur.valider(donnees)
-
-
-def test_rapport_couverture(preparateur):
-    brut = jeu_brut(
-        SDLONELY=[1.0, float("nan"), float("nan")],
-        EMTSUPRT=[float("nan"), float("nan"), float("nan")],
-        LSATISFY=[float("nan"), float("nan"), 2.0],
-    )
-    rapport = preparateur.rapport_couverture(preparateur.nettoyer(brut))
-    assert rapport.loc["CA", "repondants_module"] == 1
-    assert rapport.loc["NY", "repondants_module"] == 0
-    assert rapport.loc["TX", "versions_module"] == "21"
-    assert rapport.loc["NY", "versions_module"] == ""

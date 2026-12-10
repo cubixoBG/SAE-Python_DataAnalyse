@@ -77,23 +77,37 @@ Public visé : le jury de la SAÉ en priorité, puis tout visiteur curieux (l'ap
 
 ## Environnement de travail
 
-- **PC de l'IUT** (`u:\`, lecteur réseau) : pas de Python, pas de droits admin. On y écrit du code et on fait du Git, sans exécuter l'appli.
-- **PC personnel** : Python et Docker, pour lancer, tester et construire l'image.
+- **PC de l'IUT** (`u:\`, lecteur réseau, sans droits admin) : Python 3.12 installé avec **uv** dans le profil utilisateur. L'environnement virtuel doit être sur le disque local, car Windows refuse de charger les DLL (numpy) depuis le lecteur réseau. Avant chaque commande :
+  ```bash
+  export UV_PROJECT_ENVIRONMENT="C:/Users/mobonne/.venvs/sae-brfss"
+  uv run pytest
+  ```
+- **PC personnel** : Python et Docker, pour construire et tester l'image (voir [a-faire-pc-perso.md](a-faire-pc-perso.md)).
+- **CI** : GitHub Actions lance ruff et pytest à chaque push ([.github/workflows/ci.yml](../.github/workflows/ci.yml)).
 - Dépôt : [github.com/cubixoBG/SAE-Python_DataAnalyse](https://github.com/cubixoBG/SAE-Python_DataAnalyse).
 - Données brutes : `Documents/dataset_brfss2024/LLCP2024.XPT` (1,1 Go), **non versionné** (`.gitignore`).
+- Données préparées : `data/brfss2024_sante_mentale.parquet` (4,7 Mo, 457 670 répondants, 21 colonnes), **versionné**. Régénéré par `uv run python scripts/prepare_data.py` (environ 20 secondes).
+
+## Couverture du module Social Determinants
+
+Mesurée sur les données le 10/12/2026 :
+
+- **33 États sur 53** ont posé le module (solitude, soutien, satisfaction), avec 73 à 96 % de réponses selon l'État.
+- **20 sans le module** : CO, CT, FL, GU, IL, KY, ME, MI, MO, NE, NV, NY, OH, OK, OR, PA, TX, VA, WA, WY. Ils apparaissent en gris sur la carte pour ces 3 variables. Le Tennessee est absent du fichier 2024 (pas assez de données collectées).
+- **6 États** (AZ, IA, KS, MA, MD, UT) n'ont pas posé le module dans la version 20 du questionnaire (3 à 8 % de leurs répondants). Ils sont gardés, avec `_LLCPWT` (voir [ADR 0003](ADR/0003-ponderation.md)).
+- Sur l'ensemble des répondants, environ 56 % n'ont pas de réponse au module.
 
 ## État actuel
 
 - [x] Dépôt GitHub créé, branches `main` et `dev`.
 - [x] README, `.gitignore`, documents de cadrage (ce fichier, ADR, roadmap).
-- [ ] Script de préparation des données.
+- [x] Script de préparation des données et Parquet.
+- [x] Agrégations pondérées (`AgregateurPondere`), tests, CI.
 - [ ] Application Streamlit.
 - [ ] Dockerfile, image sur Docker Hub, déploiement VPS.
 - [ ] Portfolio et valorisation.
 
 ## Questions ouvertes
 
-1. **Quels États ont posé le module Social Determinants en 2024 ?** À mesurer dans le script de préparation. Si peu d'États, l'analyse des 3 variables reposera sur un sous-échantillon : à expliquer dans la page méthodologie.
-2. **Poids du module** : quand un État pose un module optionnel dans une seule version de son questionnaire (*split version*), le CDC recommande un poids propre à cette version, fourni dans des fichiers séparés. À vérifier pour le module Social Determinants ; sinon `_LLCPWT` sur les États qui l'ont posé en version unique (voir [ADR 0003](ADR/0003-ponderation.md)).
-3. **Format de la valorisation** : pas encore décidé (vidéo, post réseaux, visuels…).
-4. **Nom de domaine et HTTPS** sur le VPS.
+1. **Format de la valorisation** : pas encore décidé (vidéo, post réseaux, visuels…).
+2. **Nom de domaine et HTTPS** sur le VPS.

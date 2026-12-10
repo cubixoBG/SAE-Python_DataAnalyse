@@ -107,7 +107,8 @@ SAE-Python_DataAnalyse/
 │   └── dataset_brfss2024/          # Données brutes (XPT non versionné)
 ├── brfss/                          # Code métier
 │   ├── variables.py                # Variables retenues, codes et libellés
-│   └── preparation.py              # Conversion XPT → Parquet
+│   ├── preparation.py              # Conversion XPT → Parquet
+│   └── agregation.py               # Pourcentages et moyennes pondérés
 ├── scripts/prepare_data.py         # Lance la conversion
 ├── tests/                          # Tests pytest
 ├── data/                           # Parquet généré
@@ -128,7 +129,7 @@ pip install -e ".[dev]"
 
 ### Préparer les données
 
-Convertit `LLCP2024.XPT` (1,1 Go) en un Parquet réduit et nettoyé (`data/brfss2024_sante_mentale.parquet`), et écrit un rapport sur les États qui ont posé le module Social Determinants (`data/rapport_couverture_module.csv`) :
+Convertit `LLCP2024.XPT` (1,1 Go) en un Parquet réduit et nettoyé (`data/brfss2024_sante_mentale.parquet`) :
 
 ```bash
 python scripts/prepare_data.py
