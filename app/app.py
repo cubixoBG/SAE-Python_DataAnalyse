@@ -1,6 +1,6 @@
 """Point d'entrée de l'application Streamlit.
 
-Lancement : ``streamlit run app.py``
+Lancement, depuis la racine du dépôt : ``streamlit run app/app.py``
 """
 
 import streamlit as st

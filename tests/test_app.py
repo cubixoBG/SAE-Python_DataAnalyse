@@ -13,8 +13,8 @@ PAGES = ["vues/accueil.py", "vues/carte.py", "vues/croiseur.py", "vues/methodolo
 
 
 def lancer(page: str, **etat) -> AppTest:
-    """Lance l'application depuis ``app.py`` puis ouvre ``page``."""
-    app = AppTest.from_file(str(RACINE / "app.py"), default_timeout=60)
+    """Lance l'application depuis ``app/app.py`` puis ouvre ``page``."""
+    app = AppTest.from_file(str(RACINE / "app" / "app.py"), default_timeout=60)
     for cle, valeur in etat.items():
         app.session_state[cle] = valeur
     app.run()

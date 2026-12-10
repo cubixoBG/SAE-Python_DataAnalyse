@@ -112,9 +112,10 @@ SAE-Python_DataAnalyse/
 │   ├── indicateurs.py              # Indicateurs, facteurs et couleurs
 │   ├── filtres.py                  # Filtres globaux
 │   └── graphiques.py               # Figures Plotly
-├── interface/                      # Couche Streamlit (cache, filtres, composants)
-├── vues/                           # Pages : accueil, carte, croiseur, méthodologie
-├── app.py                          # Point d'entrée Streamlit
+├── app/                            # Application Streamlit
+│   ├── app.py                      # Point d'entrée
+│   ├── interface/                  # Cache, filtres, composants, style
+│   └── vues/                       # Pages : accueil, carte, croiseur, méthodologie
 ├── scripts/prepare_data.py         # Lance la conversion
 ├── tests/                          # Tests pytest
 ├── data/                           # Parquet généré
@@ -151,7 +152,7 @@ ruff check .
 ### Lancer l'application
 
 ```bash
-streamlit run app.py
+streamlit run app/app.py
 ```
 
 Puis ouvrir http://localhost:8501.
