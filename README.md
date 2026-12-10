@@ -104,7 +104,14 @@ SAE-Python_DataAnalyse/
 │   ├── roadmap.md                  # Plan par étapes jusqu'aux rendus
 │   ├── ADR/                        # Décisions d'architecture
 │   ├── syllabus_SAE_501DW_1_2026.pdf
-│   └── dataset_brfss2024/          # Données brutes (non versionnées)
+│   └── dataset_brfss2024/          # Données brutes (XPT non versionné)
+├── brfss/                          # Code métier
+│   ├── variables.py                # Variables retenues, codes et libellés
+│   └── preparation.py              # Conversion XPT → Parquet
+├── scripts/prepare_data.py         # Lance la conversion
+├── tests/                          # Tests pytest
+├── data/                           # Parquet généré
+├── pyproject.toml
 ├── .gitignore
 └── README.md
 ```
@@ -113,7 +120,28 @@ SAE-Python_DataAnalyse/
 
 ## Installation et lancement
 
-*À venir : instructions d'installation locale et de lancement avec Docker.*
+Prérequis : Python 3.11 ou plus.
+
+```bash
+pip install -e ".[dev]"
+```
+
+### Préparer les données
+
+Convertit `LLCP2024.XPT` (1,1 Go) en un Parquet réduit et nettoyé (`data/brfss2024_sante_mentale.parquet`), et écrit un rapport sur les États qui ont posé le module Social Determinants (`data/rapport_couverture_module.csv`) :
+
+```bash
+python scripts/prepare_data.py
+```
+
+### Lancer les tests
+
+```bash
+pytest
+ruff check .
+```
+
+*À venir : lancement de l'application et image Docker.*
 
 ---
 
