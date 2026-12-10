@@ -6,6 +6,7 @@ Lancement : ``streamlit run app.py``
 import streamlit as st
 
 from interface.composants import barre_filtres
+from interface.design import injecter_css
 from interface.donnees import donnees_ou_arret
 
 st.set_page_config(
@@ -24,7 +25,8 @@ PAGES = [
         "vues/methodologie.py", title="Méthodologie", icon=":material/menu_book:"
     ),
 ]
-page = st.navigation(PAGES)
+page = st.navigation(PAGES, position="top")
 
+injecter_css()
 barre_filtres(donnees_ou_arret())
 page.run()

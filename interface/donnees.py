@@ -11,6 +11,7 @@ import pandas as pd
 import streamlit as st
 
 from brfss.agregation import AgregateurPondere
+from brfss.analyse import Ecart, plus_grands_ecarts
 from brfss.filtres import Filtres
 from brfss.variables import COLONNES_MODULE
 
@@ -72,3 +73,14 @@ def etats_module() -> list[str]:
 def moyenne(filtres: Filtres, colonne: str, facteur: str | None) -> pd.DataFrame:
     """Moyenne pondérée de ``colonne``, mise en cache."""
     return _agregateur(filtres).moyenne(colonne, facteur)
+
+
+@st.cache_data(show_spinner=False)
+def ecarts(
+    filtres: Filtres,
+    colonne: str,
+    modalites: tuple[str, ...],
+    facteurs: tuple[str, ...],
+) -> list[Ecart]:
+    """Plus grands écarts de ``colonne`` entre groupes, mis en cache."""
+    return plus_grands_ecarts(_agregateur(filtres), colonne, modalites, facteurs)

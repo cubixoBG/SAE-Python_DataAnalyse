@@ -6,12 +6,14 @@ from brfss.graphiques import FabriqueGraphiques
 from brfss.indicateurs import INDICATEURS
 from brfss.variables import NOMS_ETATS
 from interface.composants import (
+    ambiance,
     filtres_courants,
     mise_en_forme,
     nombre_fr,
     rappel_filtres,
     tableau_exportable,
 )
+from interface.design import classement, entete
 from interface.donnees import donnees_ou_arret, moyenne, part
 
 JOURS = "jours_mal_etre"
@@ -20,27 +22,33 @@ TITRES = {**{c: i.titre for c, i in INDICATEURS.items()}, JOURS: "Jours de mal-�
 donnees_ou_arret()
 filtres = filtres_courants()
 
-st.title("Carte des États")
+entete(
+    "Carte des États",
+    'Où la santé mentale <span class="degrade">va-t-elle le moins bien</span>&nbsp;?',
+    "Choisissez un indicateur : chaque État est coloré selon sa valeur. "
+    "Survolez un État pour voir le détail.",
+)
 rappel_filtres(filtres)
 
-choix = st.selectbox(
+choix = st.segmented_control(
     "Indicateur",
     list(TITRES),
     format_func=TITRES.get,
-    index=len(TITRES) - 1,
+    default=JOURS,
     key="carte_indicateur",
+    required=True,
 )
 
 if choix == JOURS:
     resultat = moyenne(filtres, JOURS, "etat")
-    colonne, unite, titre_echelle = "moyenne", " jours", "Jours / mois"
-    titre = "Nombre moyen de jours de mauvaise santé mentale par mois, par État"
+    colonne, unite, titre_echelle = "moyenne", " j", "Jours / mois"
+    titre = "Nombre moyen de jours de mauvaise santé mentale par mois"
     module = False
 else:
     indicateur = INDICATEURS[choix]
     resultat = part(filtres, indicateur.colonne, indicateur.cible, "etat")
     colonne, unite, titre_echelle = "pourcentage", " %", "% des adultes"
-    titre = f"Part des adultes qui {indicateur.libelle_cible}, par État"
+    titre = f"Part des adultes qui {indicateur.libelle_cible}"
     module = indicateur.module
 
 fiables = resultat[resultat["fiable"]]
@@ -48,33 +56,36 @@ if fiables.empty:
     st.warning("Aucun État n'a assez de répondants avec ces filtres.")
     st.stop()
 
-st.subheader(titre)
-st.plotly_chart(
-    FabriqueGraphiques().carte(fiables, colonne, titre_echelle), width="stretch"
-)
-
-notes = ["En gris : moins de 50 répondants avec ces filtres"]
-if module:
-    notes.append(
-        "ou question non posée dans l'État (module optionnel, posé dans 33 États)"
+gauche, droite = st.columns([2.6, 1], gap="large")
+with gauche, st.container(border=True):
+    st.markdown(f"**{titre}**")
+    st.plotly_chart(
+        FabriqueGraphiques(ambiance()).carte(fiables, colonne, titre_echelle),
+        width="stretch",
+        config={"displayModeBar": False},
     )
-st.caption(
-    " ".join(notes)
-    + ". Porto Rico, Guam et les îles Vierges ne figurent pas sur la carte : "
-    "voir le tableau."
-)
+    notes = "États grisés : moins de 50 répondants avec ces filtres"
+    if module:
+        notes += ", ou question non posée (module optionnel, 33 États)"
+    st.caption(
+        notes + ". Porto Rico, Guam et les îles Vierges sont dans le tableau."
+    )
 
-classement = fiables.sort_values(colonne, ascending=False)
-haut, bas = st.columns(2)
-for bloc, extrait, intitule in (
-    (haut, classement.head(3), "Les plus élevés"),
-    (bas, classement.tail(3).iloc[::-1], "Les plus bas"),
-):
-    with bloc:
-        st.markdown(f"**{intitule}**")
-        for _, ligne in extrait.iterrows():
-            nom = NOMS_ETATS.get(str(ligne["etat"]), ligne["etat"])
-            st.markdown(f"- {nom} : {nombre_fr(ligne[colonne])}{unite}")
+tries = fiables.sort_values(colonne, ascending=False)
+
+
+def lignes(extrait):
+    """(nom de l'État, valeur formatée) pour le classement."""
+    return [
+        (NOMS_ETATS.get(str(e), str(e)), f"{nombre_fr(v)}{unite}")
+        for e, v in zip(extrait["etat"], extrait[colonne], strict=True)
+    ]
+
+
+with droite:
+    classement(lignes(tries.head(5)), "Valeurs les plus élevées")
+    st.write("")
+    classement(lignes(tries.tail(5).iloc[::-1]), "Valeurs les plus basses")
 
 tableau = resultat.assign(etat=resultat["etat"].astype(str).map(NOMS_ETATS))
 tableau_exportable(

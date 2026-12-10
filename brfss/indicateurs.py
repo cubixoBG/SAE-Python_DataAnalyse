@@ -4,24 +4,51 @@ Les échelles de réponse sont ordonnées d'un pôle à l'autre : elles prennent
 une palette divergente (bleu = situation favorable, gris neutre au milieu,
 rouge = situation défavorable), lisible par les daltoniens grâce à l'écart
 de luminosité entre les marches. Voir l'ADR 0004.
+
+Les couleurs des données sont choisies dans des tons moyens, lisibles sur le
+fond clair comme sur le fond sombre ; seules les couleurs de structure
+(rampe de la carte, liserés, États sans données) changent selon le thème.
 """
 
 from dataclasses import dataclass
 
-BLEU_FONCE = "#1b64be"
+BLEU_FONCE = "#2370cd"
 BLEU_CLAIR = "#84b9f3"
-GRIS_NEUTRE = "#d9d9d9"
+GRIS_NEUTRE = "#8b93a7"
 ROUGE_CLAIR = "#f5a3a3"
-ROUGE_FONCE = "#c42f30"
+ROUGE_FONCE = "#d2393a"
 
-BLEU_SERIE = "#257de0"
+BLEU_SERIE = "#338ced"
 """Couleur d'une série unique (barres de moyennes, de parts)."""
 
-SEQUENTIEL = ["#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
-"""Rampe bleue, du clair (faible) au foncé (élevé), pour la carte."""
 
-GRIS_SANS_DONNEES = "#efefef"
-"""Fond des États sans données sur la carte."""
+@dataclass(frozen=True)
+class Ambiance:
+    """Couleurs de structure propres à un thème (clair ou sombre).
+
+    Attributes:
+        surface: Couleur du fond, utilisée pour les liserés entre segments.
+        sans_donnees: Fond des États sans données sur la carte.
+        sequentiel: Rampe de la carte, de la valeur faible à la valeur élevée.
+    """
+
+    surface: str
+    sans_donnees: str
+    sequentiel: tuple[str, ...]
+
+
+CLAIR = Ambiance(
+    surface="#f6f7fb",
+    sans_donnees="#c3c7d0",
+    sequentiel=("#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"),
+)
+SOMBRE = Ambiance(
+    # Sur fond sombre, la valeur faible se fond dans le fond et la valeur
+    # élevée ressort : la rampe va du bleu nuit au bleu très clair.
+    surface="#0b1020",
+    sans_donnees="#3a3f4b",
+    sequentiel=("#17284d", "#1b4a8a", "#2370cd", "#338ced", "#6aabf1", "#b6d5f8"),
+)
 
 
 @dataclass(frozen=True)

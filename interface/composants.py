@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from brfss.filtres import COLONNES_FILTRABLES, Filtres
+from brfss.indicateurs import CLAIR, SOMBRE, Ambiance
 from brfss.variables import LIBELLES, NOMS_ETATS
 
 CLE_FILTRE = "filtre_{}"
@@ -16,8 +17,8 @@ def barre_filtres(donnees: pd.DataFrame) -> None:
     les pages (la barre est affichée par ``app.py`` à chaque exécution).
     """
     with st.sidebar:
-        st.header("Filtres")
-        st.caption("Appliqués à toutes les pages. Vide = tout le monde.")
+        st.header(":material/tune: Filtres")
+        st.caption("Appliqués à toutes les pages. Vide = tous les adultes.")
         for colonne in COLONNES_FILTRABLES:
             options = list(donnees[colonne].cat.categories)
             st.multiselect(
@@ -29,6 +30,28 @@ def barre_filtres(donnees: pd.DataFrame) -> None:
                 else str,
                 placeholder="Tous",
             )
+        st.button(
+            "Réinitialiser",
+            icon=":material/restart_alt:",
+            on_click=_reinitialiser,
+            disabled=not filtres_courants().actifs,
+            width="stretch",
+        )
+        st.caption(
+            "Source : CDC, *Behavioral Risk Factor Surveillance System* 2024. "
+            "Résultats pondérés."
+        )
+
+
+def _reinitialiser() -> None:
+    """Vide tous les filtres."""
+    for colonne in COLONNES_FILTRABLES:
+        st.session_state[CLE_FILTRE.format(colonne)] = []
+
+
+def ambiance() -> Ambiance:
+    """Couleurs de structure du thème affiché (sombre par défaut)."""
+    return CLAIR if st.context.theme.type == "light" else SOMBRE
 
 
 def filtres_courants() -> Filtres:

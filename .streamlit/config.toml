@@ -1,9 +1,58 @@
-[theme]
-base = "light"
-primaryColor = "#1b64be"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f4f6f9"
-textColor = "#191919"
+[server]
+# Sert le dossier static/ (polices hébergées avec l'application).
+enableStaticServing = true
+
+[client]
+# Masque le bouton « Deploy » ; garde le menu des réglages (choix du thème).
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false
+
+# --- Commun aux deux thèmes ---
+[theme]
+font = "Inter, system-ui, sans-serif"
+headingFont = "Space Grotesk, Inter, sans-serif"
+headingFontWeights = [700, 650, 600]
+baseRadius = "12px"
+buttonRadius = "10px"
+showWidgetBorder = true
+showSidebarBorder = true
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-wght-normal.woff2"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "Space Grotesk"
+url = "app/static/fonts/space-grotesk-latin-wght-normal.woff2"
+weight = "300 700"
+
+# --- Thème sombre : bleu nuit, accent violet ---
+[theme.dark]
+base = "dark"
+primaryColor = "#8b7cf6"
+backgroundColor = "#0b1020"
+secondaryBackgroundColor = "#151c33"
+textColor = "#e7eaf3"
+borderColor = "#252e4d"
+linkColor = "#a99ff9"
+
+[theme.dark.sidebar]
+backgroundColor = "#0e1428"
+secondaryBackgroundColor = "#151c33"
+
+# --- Thème clair : même structure, fond légèrement bleuté ---
+[theme.light]
+base = "light"
+primaryColor = "#5b47d6"
+backgroundColor = "#f6f7fb"
+secondaryBackgroundColor = "#eceff7"
+textColor = "#12162a"
+borderColor = "#dfe3ee"
+linkColor = "#4a37c4"
+
+[theme.light.sidebar]
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f3f9"

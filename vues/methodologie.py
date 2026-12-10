@@ -5,6 +5,7 @@ import streamlit as st
 
 from brfss.variables import NOMS_ETATS, VARIABLES
 from interface.composants import nombre_fr, tableau_exportable
+from interface.design import entete, section
 from interface.donnees import donnees_ou_arret, etats_module
 
 donnees = donnees_ou_arret()
@@ -12,9 +13,14 @@ couverts = etats_module()
 tous = sorted(donnees["etat"].astype(str).unique())
 non_couverts = [e for e in tous if e not in couverts]
 
-st.title("Méthodologie")
+entete(
+    "Méthodologie",
+    'D\'où viennent <span class="degrade">les chiffres</span>&nbsp;?',
+    "La source, les traitements appliqués aux données, la pondération et "
+    "les limites à garder en tête.",
+)
 
-st.header("Source")
+section("Source")
 st.markdown(
     "Les données viennent du **Behavioral Risk Factor Surveillance System "
     "(BRFSS) 2024**, une enquête téléphonique annuelle menée par le CDC "
@@ -28,7 +34,7 @@ st.markdown(
     "(https://www.cdc.gov/brfss/annual_data/annual_2024.html)"
 )
 
-st.header("Traitements")
+section("Traitements")
 st.markdown(
     "- **Sélection** : 19 variables sur plus de 300, plus l'État et le poids.\n"
     "- **Non-réponses** : les codes « ne sait pas » et « refus » (7, 9, 77, 99) "
@@ -40,7 +46,7 @@ st.markdown(
     "de 4,7 Mo, lu et mis en cache par l'application."
 )
 
-st.header("Pondération")
+section("Pondération")
 st.markdown(
     "L'échantillon ne reflète pas exactement la population : certains groupes "
     "répondent plus que d'autres. Le CDC fournit un **poids** par répondant "
@@ -51,7 +57,7 @@ st.markdown(
     "répondants** est masqué, car son résultat serait trop incertain."
 )
 
-st.header("Couverture des questions")
+section("Couverture des questions")
 st.markdown(
     "La solitude, le soutien émotionnel et la satisfaction de vie viennent "
     "d'un **module optionnel** (*Social Determinants and Health Equity*), que "
@@ -59,10 +65,10 @@ st.markdown(
     "les jours de mal-être sont posés partout."
 )
 avec, sans = st.columns(2)
-with avec:
+with avec, st.container(border=True):
     st.markdown(f"**Module posé ({len(couverts)})**")
     st.caption(", ".join(NOMS_ETATS[e] for e in couverts))
-with sans:
+with sans, st.container(border=True):
     st.markdown(f"**Module non posé ({len(non_couverts)})**")
     st.caption(", ".join(NOMS_ETATS[e] for e in non_couverts))
 st.markdown(
@@ -72,7 +78,7 @@ st.markdown(
     "faible."
 )
 
-st.header("Limites")
+section("Limites")
 st.markdown(
     "- **Déclaratif** : les réponses reflètent ce que les personnes disent, "
     "pas un diagnostic.\n"
@@ -85,7 +91,7 @@ st.markdown(
     "téléphone."
 )
 
-st.header("Variables utilisées")
+section("Variables utilisées")
 dictionnaire = pd.DataFrame(
     {
         "Variable BRFSS": [v.source for v in VARIABLES],
