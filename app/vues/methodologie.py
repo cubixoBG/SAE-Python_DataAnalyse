@@ -15,7 +15,6 @@ non_couverts = [e for e in tous if e not in couverts]
 
 entete(
     "Méthodologie",
-    'D\'où viennent <span class="degrade">les chiffres</span>&nbsp;?',
     "La source, les traitements appliqués aux données, la pondération et "
     "les limites à garder en tête.",
 )

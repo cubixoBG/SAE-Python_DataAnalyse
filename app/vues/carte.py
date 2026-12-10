@@ -24,7 +24,6 @@ filtres = filtres_courants()
 
 entete(
     "Carte des États",
-    'Où la santé mentale <span class="degrade">va-t-elle le moins bien</span>&nbsp;?',
     "Choisissez un indicateur : chaque État est coloré selon sa valeur. "
     "Survolez un État pour voir le détail.",
 )

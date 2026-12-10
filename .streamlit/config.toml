@@ -5,41 +5,27 @@ toolbarMode = "minimal"
 [browser]
 gatherUsageStats = false
 
-# --- Commun aux deux thèmes ---
+# Thème sombre par défaut, quel que soit le réglage du système. Le thème
+# clair standard de Streamlit reste disponible dans le menu des réglages.
+# Esprit « service infographie d'un quotidien » : fond graphite neutre,
+# filets fins, un seul accent, le bleu des données.
 [theme]
+base = "dark"
+primaryColor = "#338ced"
+backgroundColor = "#141414"
+secondaryBackgroundColor = "#1f1f1f"
+textColor = "#ececec"
+borderColor = "#333333"
+linkColor = "#7ab4f5"
 # Polices chargées depuis Google Fonts.
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap, system-ui, sans-serif"
-headingFont = "'Space Grotesk':https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500..700&display=swap, Inter, sans-serif"
-headingFontWeights = [700, 650, 600]
-baseRadius = "12px"
-buttonRadius = "10px"
+font = "'Red Hat Text':https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400..700&display=swap, system-ui, sans-serif"
+headingFont = "'Red Hat Display':https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&display=swap, 'Red Hat Text', sans-serif"
+headingFontWeights = [700, 700, 650]
+baseRadius = "4px"
+buttonRadius = "4px"
 showWidgetBorder = true
 showSidebarBorder = true
 
-# --- Thème sombre : bleu nuit, accent violet ---
-[theme.dark]
-base = "dark"
-primaryColor = "#8b7cf6"
-backgroundColor = "#0b1020"
-secondaryBackgroundColor = "#151c33"
-textColor = "#e7eaf3"
-borderColor = "#252e4d"
-linkColor = "#a99ff9"
-
-[theme.dark.sidebar]
-backgroundColor = "#0e1428"
-secondaryBackgroundColor = "#151c33"
-
-# --- Thème clair : même structure, fond légèrement bleuté ---
-[theme.light]
-base = "light"
-primaryColor = "#5b47d6"
-backgroundColor = "#f6f7fb"
-secondaryBackgroundColor = "#eceff7"
-textColor = "#12162a"
-borderColor = "#dfe3ee"
-linkColor = "#4a37c4"
-
-[theme.light.sidebar]
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f1f3f9"
+[theme.sidebar]
+backgroundColor = "#1a1a1a"
+secondaryBackgroundColor = "#242424"

@@ -13,9 +13,9 @@ import plotly.graph_objects as go
 from brfss.indicateurs import BLEU_SERIE, SOMBRE, Ambiance, Indicateur
 from brfss.variables import NOMS_ETATS
 
-POLICE = "Inter, system-ui, sans-serif"
+POLICE = "Red Hat Text, system-ui, sans-serif"
 ENSEMBLE = "Ensemble"
-TEXTE_SUR_CLAIR = "#12162a"
+TEXTE_SUR_CLAIR = "#141414"
 TEXTE_SUR_FONCE = "#ffffff"
 
 

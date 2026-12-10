@@ -25,7 +25,6 @@ fabrique = FabriqueGraphiques(ambiance())
 
 entete(
     "Croiser les variables",
-    'Qui est <span class="degrade">le plus touché</span>&nbsp;?',
     "Choisissez un indicateur de santé mentale et un facteur : âge, revenu, "
     "emploi, accès aux soins, ou un autre indicateur.",
 )

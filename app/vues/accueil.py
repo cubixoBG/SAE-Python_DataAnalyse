@@ -31,19 +31,15 @@ mal_etre = INDICATEURS["mal_etre_categorie"]
 part_seuls = part(filtres, solitude.colonne, solitude.cible, None).iloc[0]
 if part_seuls["effectif"] and part_seuls["pourcentage"] > 0:
     sur = round(100 / part_seuls["pourcentage"])
-    titre = (
-        f'<span class="degrade">1 adulte sur {sur}</span> '
-        "se sent seul la plupart du temps."
-    )
+    titre = f"1 adulte sur {sur} se sent seul la plupart du temps."
 else:
-    titre = 'Santé mentale et <span class="degrade">lien social</span>.'
+    titre = "Santé mentale et lien social aux États-Unis."
 
 entete(
-    f"BRFSS 2024 · {nombre_fr(len(donnees), 0)} adultes interrogés",
     titre,
+    f"Enquête BRFSS 2024 du CDC, {nombre_fr(len(donnees), 0)} adultes interrogés. "
     "Solitude, soutien émotionnel, satisfaction de vie, jours de mal-être : "
-    "ce que disent les adultes américains de leur santé mentale, et ce qui "
-    "change selon leur âge, leurs revenus ou leur accès aux soins.",
+    "ce qui change selon l'âge, les revenus ou l'accès aux soins.",
 )
 rappel_filtres(filtres)
 
@@ -62,8 +58,7 @@ for indicateur in INDICATEURS.values():
             valeur="–" if vide else nombre_fr(resultat["pourcentage"]),
             unite="" if vide else " %",
             legende=f"des adultes {indicateur.libelle_cible}.",
-            jauge=0 if vide else resultat["pourcentage"] / 100,
-            badge="33 États" if indicateur.module else "Tous les États",
+            portee="Question posée dans 33 États" if indicateur.module else "",
             alerte=""
             if vide or resultat["fiable"]
             else "Moins de 50 répondants : peu fiable.",
@@ -76,8 +71,6 @@ cartes.append(
         valeur="–" if jours["effectif"] == 0 else nombre_fr(jours["moyenne"]),
         unite=" j / mois",
         legende="de mauvaise santé mentale par mois, en moyenne.",
-        jauge=0 if jours["effectif"] == 0 else jours["moyenne"] / 30,
-        badge="Tous les États",
     )
 )
 cartes_chiffres(cartes)
@@ -98,9 +91,9 @@ if plus_grands:
                 phrase=f"plus de solitude fréquente chez « {e.groupe_haut} » "
                 f"que chez « {e.groupe_bas} ».",
                 groupe_haut=e.groupe_haut,
-                valeur_haut=f"{nombre_fr(e.valeur_haut)} %",
+                valeur_haut=e.valeur_haut,
                 groupe_bas=e.groupe_bas,
-                valeur_bas=f"{nombre_fr(e.valeur_bas)} %",
+                valeur_bas=e.valeur_bas,
             )
             for e in plus_grands
         ]

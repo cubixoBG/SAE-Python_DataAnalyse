@@ -1,10 +1,9 @@
 """Feuille de style et composants visuels de l'application.
 
-Le CSS ne connaît pas le thème actif : les fonds et bordures sont dérivés de
-``currentColor`` (la couleur du texte du thème) par transparence, ce qui
-donne le bon rendu en clair comme en sombre. L'accent violet et le dégradé
-sont lisibles sur les deux fonds : chaque couleur du dégradé dépasse 3:1
-sur le fond clair (#f6f7fb) et sur le fond sombre (#0b1020).
+Style « service infographie d'un quotidien » : filets fins, aucun dégradé ni
+ombre, le texte en une seule couleur. Le CSS ne connaît pas le thème actif :
+filets et textes secondaires sont dérivés de ``currentColor`` (la couleur du
+texte du thème) par transparence, ce qui marche en sombre comme en clair.
 """
 
 from dataclasses import dataclass
@@ -14,153 +13,79 @@ import streamlit as st
 
 CSS = """
 :root {
-  --accent: #8b7cf6;
-  --accent-2: #338ced;
-  /* Chaque arrêt dépasse 3:1 sur les deux fonds (texte large). */
-  --degrade: linear-gradient(100deg, #7c6cf2 0%, #3b8fea 55%, #2a8bd0 100%);
-  --voile: color-mix(in srgb, currentColor 5%, transparent);
-  --voile-fort: color-mix(in srgb, currentColor 9%, transparent);
-  --trait: color-mix(in srgb, currentColor 13%, transparent);
-  --discret: color-mix(in srgb, currentColor 66%, transparent);
+  --rouge: #e0464a;
+  --gris: #8b8b8b;
+  --voile: color-mix(in srgb, currentColor 6%, transparent);
+  --trait: color-mix(in srgb, currentColor 16%, transparent);
+  --discret: color-mix(in srgb, currentColor 68%, transparent);
 }
 
 /* Largeur de lecture confortable sur grand écran. */
-.block-container { max-width: 1240px; padding-top: 5.2rem; }
-/* Longueur de ligne confortable pour le texte courant. */
+.block-container { max-width: 1240px; padding-top: 4.6rem; }
 [data-testid="stMarkdownContainer"] p, [data-testid="stMarkdownContainer"] li { max-width: 78ch; }
 
-/* --- En-tête de page --- */
-.entete { margin: 0.4rem 0 1.6rem; }
-.surtitre {
-  display: inline-flex; align-items: center; gap: .5rem;
-  font: 600 .74rem/1 "Inter", sans-serif; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--discret);
-  padding: .45rem .75rem; border: 1px solid var(--trait); border-radius: 999px;
-  background: var(--voile);
-}
-.surtitre::before {
-  content: ""; width: .45rem; height: .45rem; border-radius: 50%;
-  background: var(--degrade); box-shadow: 0 0 10px var(--accent);
-}
+/* --- En-tête de page : titre qui dit le constat, chapeau --- */
+.entete { margin: .4rem 0 1.8rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--trait); }
 .entete h1 {
-  font: 700 clamp(2rem, 3.4vw, 3.1rem)/1.08 "Space Grotesk", sans-serif;
-  letter-spacing: -0.02em; margin: 1rem 0 .7rem; padding: 0;
+  font: 700 clamp(2rem, 3.2vw, 2.9rem)/1.05 "Red Hat Display", sans-serif;
+  letter-spacing: -0.01em; margin: 0 0 .7rem; padding: 0; max-width: 22ch;
 }
-.entete p { font-size: 1.06rem; line-height: 1.6; color: var(--discret); max-width: 62ch; }
-.degrade {
-  background: var(--degrade); -webkit-background-clip: text; background-clip: text;
-  color: transparent;
-}
+.entete p { font-size: 1.06rem; line-height: 1.55; color: var(--discret); max-width: 64ch; margin: 0; }
 
-/* --- Titres de section --- */
-.section { margin: 1.6rem 0 1rem; }
+/* --- Titres de section, sous un filet --- */
+.section { margin: 2.2rem 0 1rem; padding-top: .8rem; border-top: 2px solid currentColor; }
 .section h2 {
-  font: 650 1.45rem/1.2 "Space Grotesk", sans-serif; margin: 0; padding: 0;
+  font: 700 1.35rem/1.2 "Red Hat Display", sans-serif; margin: 0; padding: 0;
   letter-spacing: -0.01em;
 }
-.section p { margin: .35rem 0 0; color: var(--discret); font-size: .95rem; }
+.section p { margin: .3rem 0 0; color: var(--discret); font-size: .95rem; }
 
-/* --- Cartes de chiffres --- */
-.grille {
-  display: grid; gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+/* --- Chiffres clés : une rangée séparée par des filets verticaux --- */
+.chiffres {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait);
 }
-.kpi {
-  position: relative; overflow: hidden;
-  padding: 1.15rem 1.2rem 1.1rem; border-radius: 16px;
-  border: 1px solid var(--trait); background: var(--voile);
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+.chiffre { padding: 1rem 1.2rem 1.1rem; border-left: 1px solid var(--trait); }
+.chiffre:first-child { border-left: 0; padding-left: 0; }
+.chiffre__titre { font: 600 .95rem/1.25 "Red Hat Text", sans-serif; }
+.chiffre__valeur {
+  font: 700 2.6rem/1 "Red Hat Display", sans-serif; letter-spacing: -0.02em;
+  margin: .6rem 0 .45rem; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.kpi::after {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
-  background: var(--degrade); opacity: .85;
-}
-.kpi:hover {
-  transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--accent) 55%, transparent);
-}
-.kpi__titre { font: 600 .84rem/1.25 "Inter", sans-serif; color: var(--discret); }
-.badge {
-  display: inline-block; margin-top: .75rem;
-  font: 600 .68rem/1 "Inter", sans-serif; padding: .3rem .55rem; border-radius: 999px;
-  border: 1px solid var(--trait); color: var(--discret); white-space: nowrap;
-}
-.kpi__valeur {
-  font: 700 2.5rem/1 "Space Grotesk", sans-serif; letter-spacing: -0.03em;
-  margin: .8rem 0 .2rem;
-}
-.kpi__valeur small { font-size: 1.05rem; font-weight: 600; margin-left: .15rem; }
-.kpi__legende { font-size: .86rem; line-height: 1.45; color: var(--discret); min-height: 2.6em; }
-.jauge {
-  height: 6px; border-radius: 99px; background: var(--voile-fort); margin-top: .9rem;
-  overflow: hidden;
-}
-.jauge span { display: block; height: 100%; border-radius: 99px; background: var(--degrade); }
-.alerte { font-size: .78rem; margin-top: .55rem; color: #f2a65a; }
+.chiffre__valeur small { font-size: 1.05rem; font-weight: 600; margin-left: .1rem; }
+.chiffre__legende { font-size: .88rem; line-height: 1.45; color: var(--discret); }
+.chiffre__portee { font-size: .8rem; margin-top: .5rem; color: var(--discret); }
+.alerte { font-size: .8rem; margin-top: .4rem; color: #f2a65a; }
 
-/* --- Cartes d'écarts --- */
-.ecart {
-  padding: 1.2rem 1.25rem; border-radius: 16px; border: 1px solid var(--trait);
-  background:
-    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 55%),
-    var(--voile);
-}
-.ecart__facteur {
-  font: 600 .74rem/1 "Inter", sans-serif; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--discret);
-}
+/* --- Écarts : deux barres sur une échelle commune --- */
+.ecarts { display: grid; gap: 1.6rem 2.4rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ecart { border-top: 1px solid var(--trait); padding-top: .9rem; }
+.ecart__facteur { font: 600 .95rem/1.3 "Red Hat Text", sans-serif; }
 .ecart__rapport {
-  font: 700 2.6rem/1 "Space Grotesk", sans-serif; margin: .7rem 0 .5rem;
-  letter-spacing: -0.03em;
+  font: 700 2.4rem/1 "Red Hat Display", sans-serif; letter-spacing: -0.02em;
+  margin: .5rem 0 .35rem;
 }
-.ecart__phrase { font-size: .95rem; line-height: 1.5; }
-.ecart__groupes {
-  display: grid; grid-template-columns: 1fr auto; gap: .35rem .8rem; margin-top: .9rem;
-  font-size: .85rem; color: var(--discret);
-}
-.ecart__groupes b { color: inherit; font-weight: 600; }
-.ecart__groupes .val { text-align: right; font-variant-numeric: tabular-nums; }
+.ecart__phrase { font-size: .9rem; line-height: 1.45; color: var(--discret); margin-bottom: .8rem; }
+.barre { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: center; margin-top: .55rem; }
+.barre__nom { font-size: .88rem; grid-column: 1 / -1; }
+.barre__piste { height: 10px; }
+.barre__piste span { display: block; height: 100%; border-radius: 0 2px 2px 0; }
+.barre__val { font: 600 .92rem "Red Hat Text", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* --- Classement --- */
-.classement { list-style: none; padding: 0; margin: 0; }
+.classement__titre { font: 600 .95rem/1.3 "Red Hat Text", sans-serif; margin-bottom: .4rem; }
+.classement { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--trait); }
 .classement li {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: .6rem .2rem; border-bottom: 1px solid var(--trait); font-size: .95rem;
+  display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto; gap: .6rem; align-items: baseline;
+  padding: .55rem 0; border-bottom: 1px solid var(--trait); font-size: .95rem;
 }
-.classement li:last-child { border-bottom: 0; }
-.classement .nom { display: flex; align-items: center; min-width: 0; }
-.classement .rang {
-  display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem;
-  flex: none; border-radius: 8px; margin-right: .7rem; font: 600 .8rem "Inter", sans-serif;
-  background: var(--voile-fort);
-}
-.classement .val {
-  font: 600 1rem "Space Grotesk", sans-serif; font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
+.classement .rang { color: var(--discret); font-variant-numeric: tabular-nums; }
+.classement .val { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* --- Liens vers les pages, en cartes --- */
-[data-testid="stPageLink"] a {
-  border: 1px solid var(--trait); background: var(--voile); border-radius: 14px;
-  padding: .85rem 1rem; transition: border-color .18s ease, background .18s ease;
-}
-[data-testid="stPageLink"] a:hover {
-  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
-  background: var(--voile-fort);
-}
+/* --- Liens vers les pages : simples rangées sous un filet --- */
+[data-testid="stPageLink"] a { border-top: 1px solid var(--trait); border-radius: 0; padding: .7rem 0; }
+[data-testid="stPageLink"] a:hover { background: var(--voile); }
 [data-testid="stPageLink"] p { font-weight: 600; }
-
-/* --- Conteneurs à bordure (panneaux des graphiques) --- */
-[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 16px; }
-
-/* --- Barre latérale --- */
-[data-testid="stSidebar"] h2 { font-family: "Space Grotesk", sans-serif; }
-
-/* Mouvement réduit : pas d'animations pour qui l'a demandé. */
-@media (prefers-reduced-motion: reduce) {
-  .kpi, [data-testid="stPageLink"] a { transition: none; }
-  .kpi:hover { transform: none; }
-}
 """
 
 
@@ -169,17 +94,10 @@ def injecter_css() -> None:
     st.html(f"<style>{CSS}</style>")
 
 
-def entete(surtitre: str, titre: str, description: str = "") -> None:
-    """En-tête de page : surtitre en pastille, grand titre, chapeau.
-
-    ``titre`` peut contenir ``<span class="degrade">…</span>`` pour un mot
-    mis en valeur ; c'est le seul HTML accepté, le reste est échappé.
-    """
+def entete(titre: str, description: str = "") -> None:
+    """En-tête de page : un titre qui dit le constat, puis un chapeau."""
     paragraphe = f"<p>{escape(description)}</p>" if description else ""
-    st.html(
-        f'<header class="entete"><span class="surtitre">{escape(surtitre)}</span>'
-        f"<h1>{titre}</h1>{paragraphe}</header>"
-    )
+    st.html(f'<header class="entete"><h1>{escape(titre)}</h1>{paragraphe}</header>')
 
 
 def section(titre: str, sous_titre: str = "") -> None:
@@ -190,15 +108,14 @@ def section(titre: str, sous_titre: str = "") -> None:
 
 @dataclass(frozen=True)
 class CarteChiffre:
-    """Une carte de chiffre clé.
+    """Un chiffre clé.
 
     Attributes:
         titre: Nom de l'indicateur.
         valeur: Valeur formatée (sans unité).
         unite: Unité affichée en petit après la valeur.
         legende: Phrase de lecture sous la valeur.
-        jauge: Remplissage de la jauge, entre 0 et 1.
-        badge: Petite étiquette en haut à droite (ex. « 33 États »).
+        portee: Champ couvert (ex. « 33 États »).
         alerte: Avertissement (ex. effectif faible).
     """
 
@@ -206,70 +123,82 @@ class CarteChiffre:
     valeur: str
     unite: str
     legende: str
-    jauge: float
-    badge: str = ""
+    portee: str = ""
     alerte: str = ""
 
 
 def cartes_chiffres(cartes: list[CarteChiffre]) -> None:
-    """Grille de cartes de chiffres clés."""
+    """Rangée de chiffres clés séparés par des filets."""
     blocs = []
     for carte in cartes:
-        badge = f'<span class="badge">{escape(carte.badge)}</span>' if carte.badge else ""
+        portee = (
+            f'<div class="chiffre__portee">{escape(carte.portee)}</div>'
+            if carte.portee
+            else ""
+        )
         alerte = (
-            f'<div class="alerte" role="note">⚠ {escape(carte.alerte)}</div>'
+            f'<div class="alerte" role="note">{escape(carte.alerte)}</div>'
             if carte.alerte
             else ""
         )
-        largeur = max(0.0, min(carte.jauge, 1.0)) * 100
         blocs.append(
-            f'<article class="kpi" aria-label="{escape(carte.titre)}">'
-            f'<div class="kpi__titre">{escape(carte.titre)}</div>'
-            f'<div class="kpi__valeur">{escape(carte.valeur)}'
+            f'<article class="chiffre" aria-label="{escape(carte.titre)}">'
+            f'<div class="chiffre__titre">{escape(carte.titre)}</div>'
+            f'<div class="chiffre__valeur">{escape(carte.valeur)}'
             f"<small>{escape(carte.unite)}</small></div>"
-            f'<div class="kpi__legende">{escape(carte.legende)}</div>'
-            f'<div class="jauge" aria-hidden="true"><span style="width:{largeur:.1f}%">'
-            f"</span></div>{badge}{alerte}</article>"
+            f'<div class="chiffre__legende">{escape(carte.legende)}</div>'
+            f"{portee}{alerte}</article>"
         )
-    st.html(f'<div class="grille">{"".join(blocs)}</div>')
+    st.html(f'<div class="chiffres">{"".join(blocs)}</div>')
 
 
 @dataclass(frozen=True)
 class CarteEcart:
-    """Carte « ce qui fait la différence »."""
+    """Écart entre deux groupes, en pourcentages."""
 
     facteur: str
     rapport: str
     phrase: str
     groupe_haut: str
-    valeur_haut: str
+    valeur_haut: float
     groupe_bas: str
-    valeur_bas: str
+    valeur_bas: float
+
+
+def _barre(nom: str, valeur: float, echelle: float, couleur: str) -> str:
+    """Une barre horizontale : nom au-dessus, longueur, valeur à droite."""
+    largeur = valeur / echelle * 100 if echelle else 0
+    texte = f"{valeur:.1f}".replace(".", ",")
+    return (
+        f'<div class="barre"><span class="barre__nom">{escape(nom)}</span>'
+        f'<div class="barre__piste"><span style="width:{largeur:.1f}%;'
+        f'background:{couleur}"></span></div>'
+        f'<span class="barre__val">{texte} %</span></div>'
+    )
 
 
 def cartes_ecarts(cartes: list[CarteEcart]) -> None:
-    """Grille de cartes d'écarts entre groupes."""
+    """Écarts entre groupes, barres dessinées sur une échelle commune."""
+    echelle = max(c.valeur_haut for c in cartes)
     blocs = [
         f'<article class="ecart"><div class="ecart__facteur">{escape(c.facteur)}</div>'
-        f'<div class="ecart__rapport degrade">{escape(c.rapport)}</div>'
+        f'<div class="ecart__rapport">{escape(c.rapport)}</div>'
         f'<div class="ecart__phrase">{escape(c.phrase)}</div>'
-        f'<div class="ecart__groupes"><span><b>{escape(c.groupe_haut)}</b></span>'
-        f'<span class="val">{escape(c.valeur_haut)}</span>'
-        f"<span>{escape(c.groupe_bas)}</span>"
-        f'<span class="val">{escape(c.valeur_bas)}</span></div></article>'
+        f"{_barre(c.groupe_haut, c.valeur_haut, echelle, 'var(--rouge)')}"
+        f"{_barre(c.groupe_bas, c.valeur_bas, echelle, 'var(--gris)')}</article>"
         for c in cartes
     ]
-    st.html(f'<div class="grille">{"".join(blocs)}</div>')
+    st.html(f'<div class="ecarts">{"".join(blocs)}</div>')
 
 
 def classement(lignes: list[tuple[str, str]], titre: str) -> None:
     """Liste numérotée (nom, valeur) sous un petit titre."""
     elements = "".join(
-        f'<li><span class="nom"><span class="rang">{rang}</span>{escape(nom)}</span>'
+        f'<li><span class="rang">{rang}</span><span>{escape(nom)}</span>'
         f'<span class="val">{escape(valeur)}</span></li>'
         for rang, (nom, valeur) in enumerate(lignes, start=1)
     )
     st.html(
-        f'<div class="ecart__facteur" style="margin-bottom:.6rem">{escape(titre)}</div>'
+        f'<div class="classement__titre">{escape(titre)}</div>'
         f'<ol class="classement">{elements}</ol>'
     )

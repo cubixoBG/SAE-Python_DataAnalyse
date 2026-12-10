@@ -38,15 +38,15 @@ class Ambiance:
 
 
 CLAIR = Ambiance(
-    surface="#f6f7fb",
+    surface="#ffffff",
     sans_donnees="#c3c7d0",
     sequentiel=("#cce3fd", "#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"),
 )
 SOMBRE = Ambiance(
     # Sur fond sombre, la valeur faible se fond dans le fond et la valeur
-    # élevée ressort : la rampe va du bleu nuit au bleu très clair.
-    surface="#0b1020",
-    sans_donnees="#3a3f4b",
+    # élevée ressort : la rampe va du bleu sombre au bleu très clair.
+    surface="#141414",
+    sans_donnees="#3d3d3d",
     sequentiel=("#17284d", "#1b4a8a", "#2370cd", "#338ced", "#6aabf1", "#b6d5f8"),
 )
 
